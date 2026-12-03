@@ -18,9 +18,6 @@ group_uniforms;
 varying vec4 modulate;
 varying vec2 noise_uv;
 
-uniform vec4 line_color = vec4(1);
-
-
 void vertex() {
 	modulate = COLOR;
 	
@@ -39,8 +36,3 @@ void fragment() {
 	
 	COLOR = texture(TEXTURE, squiggle_uv) * modulate;
 }
-
-
-
-
-

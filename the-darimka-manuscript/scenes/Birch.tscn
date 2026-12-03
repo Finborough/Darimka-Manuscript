@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bqu3fnn6wo8jg"]
+
+[ext_resource type="Texture2D" uid="uid://rjebu3drqbnd" path="res://art/trees/frame0000.png" id="1_fdm7u"]
+[ext_resource type="Texture2D" uid="uid://234rwqrb3fpq" path="res://art/trees/frame0001.png" id="2_oxb0r"]
+[ext_resource type="Texture2D" uid="uid://cvw4ntncmx8oh" path="res://art/trees/frame0002.png" id="3_wys8r"]
+[ext_resource type="Texture2D" uid="uid://da4l2qoqs0iwc" path="res://art/rocks/frame0000.png" id="4_jubus"]
+[ext_resource type="Texture2D" uid="uid://p7poq2m21nyf" path="res://art/rocks/frame0001.png" id="5_mc15w"]
+[ext_resource type="Texture2D" uid="uid://basd8n5yccqjg" path="res://art/rocks/frame0002.png" id="6_xpegk"]
+[ext_resource type="Texture2D" uid="uid://bwd0j66a8xfof" path="res://art/rocks/frame0003.png" id="7_uon2q"]
+[ext_resource type="Texture2D" uid="uid://cotdjeruv5342" path="res://art/trees/frame0003.png" id="8_gruu8"]
+[ext_resource type="Texture2D" uid="uid://bpivcxlqdva0p" path="res://art/trees/frame0004.png" id="9_uos5t"]
+[ext_resource type="Script" uid="uid://bf4c1kf16rwsa" path="res://scripts/trees.gd" id="10_yolty"]
+[ext_resource type="Shader" uid="uid://clv0uqrf33lt2" path="res://scenes/lineboil.gdshader" id="11_e4nui"]
+[ext_resource type="Texture2D" uid="uid://ck1h301jjynbc" path="res://art/leaves/frame0000.png" id="12_eigi3"]
+[ext_resource type="Texture2D" uid="uid://dq2n5qygvivc4" path="res://art/leaves/frame0001.png" id="13_ihoih"]
+[ext_resource type="Texture2D" uid="uid://cvanm460bkrhy" path="res://art/leaves/frame0002.png" id="14_5h7df"]
+[ext_resource type="Texture2D" uid="uid://cpl4de5n5xvlp" path="res://art/leaves/frame0003.png" id="15_2d88h"]
+[ext_resource type="Texture2D" uid="uid://dd2aacndtm8nl" path="res://art/leaves/frame0004.png" id="16_gyqhh"]
+[ext_resource type="Texture2D" uid="uid://bdhhms6hv8v8a" path="res://art/leaves/frame0005.png" id="17_be4od"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pm21f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fdm7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oxb0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wys8r")
+}],
+"loop": true,
+"name": &"birch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jubus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mc15w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xpegk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uon2q")
+}],
+"loop": true,
+"name": &"rocks",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_gruu8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_uos5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gruu8")
+}],
+"loop": true,
+"name": &"spruce",
+"speed": 5.0
+}]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ctatt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgqkh"]
+shader = ExtResource("11_e4nui")
+shader_parameter/scale = Vector2(250, 250)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.0
+shader_parameter/noise = SubResource("NoiseTexture2D_ctatt")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_37qwj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_eigi3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ihoih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5h7df")
+}],
+"loop": true,
+"name": &"birch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_2d88h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_gyqhh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_be4od")
+}],
+"loop": true,
+"name": &"spruce",
+"speed": 5.0
+}]
+
+[node name="Trees" type="AnimatedSprite2D" unique_id=881341063]
+sprite_frames = SubResource("SpriteFrames_pm21f")
+animation = &"birch"
+offset = Vector2(0, -2000)
+script = ExtResource("10_yolty")
+
+[node name="Leaves" type="AnimatedSprite2D" parent="." unique_id=1489892503]
+z_index = 1
+material = SubResource("ShaderMaterial_xgqkh")
+position = Vector2(48, -1882)
+sprite_frames = SubResource("SpriteFrames_37qwj")
+animation = &"birch"

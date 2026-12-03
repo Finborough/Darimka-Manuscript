@@ -32,10 +32,9 @@ height = 264.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ni07"]
 shader = ExtResource("2_a38lo")
 shader_parameter/scale = Vector2(50, 50)
-shader_parameter/strength = 0.0
+shader_parameter/strength = 0.1
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_a38lo")
-shader_parameter/line_color = Vector4(0, 0, 0, 10)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
 animations = [{
@@ -141,8 +140,7 @@ offset_bottom = 30.0
 color = Color(0.89411765, 0.21176471, 0.3019608, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1429786395]
-position = Vector2(-4158, -3089)
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(0.2, 0.2)
 position_smoothing_enabled = true
 position_smoothing_speed = 1.305
 

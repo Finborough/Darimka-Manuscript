@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @onready var sprite = $AnimatedSprite2D
-var speed = 1300  # speed in pixels/sec
+var speed = 2000  # speed in pixels/sec
 
 func _physics_process(delta):
 
